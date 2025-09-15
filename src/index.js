@@ -5,6 +5,14 @@ let canvasContext;
 let canvasW;
 let canvasH;
 
+let mousePos = {x: 0, y: 0};
+
+const mouseMove = (event) => {
+    const rect = mainCanvas.getBoundingClientRect();
+    mousePos.x = event.clientX - rect.left;
+    mousePos.y = event.clientY - rect.top;
+};
+
 const init = () => {
     mainCanvas = document.querySelector("#mainCanvas");
     mainCanvas.width = window.innerWidth;
@@ -13,7 +21,8 @@ const init = () => {
     canvasH = mainCanvas.height;
 
     canvasContext = mainCanvas.getContext("2d");
-    setInterval(draw, 1/60, mainCanvas, canvasContext, canvasW, canvasH);
+    mainCanvas.addEventListener('mousemove', mouseMove);
+    setInterval(draw, 1/60, canvasContext, canvasW, canvasH, mousePos);
 }
 
 init();
