@@ -85,12 +85,15 @@ const DrawSettingsTitle = (canvasContext, canvasW) => {
     canvasContext.restore();
 };
 
-const drawSettingsPanel = (canvasContext, canvasW) => {
+const drawSettingsPanel = (canvasContext, canvasW, canvasH) => {
     canvasContext.save();
+
+    const width = canvasW - (canvasW / 10);
+    const height = canvasH / 1.5;
 
     // Draw semi-transparent panel background
     canvasContext.fillStyle = "rgba(0, 0, 0, 0.5)";
-    canvasContext.fillRect(canvasW / 2 - 400, 250, 800, 800);
+    canvasContext.fillRect(canvasW / 2 - (width / 2), canvasH / 8, width, height);
 
     // Draw panel border with shadow
     canvasContext.strokeStyle = mainOutlineColor;
@@ -98,7 +101,7 @@ const drawSettingsPanel = (canvasContext, canvasW) => {
     canvasContext.shadowColor = "#000000aa";
     canvasContext.shadowOffsetX = mainOutlineWidth;
     canvasContext.shadowOffsetY = mainOutlineWidth;
-    canvasContext.strokeRect(canvasW / 2 - 400, 250, 800, 800);
+    canvasContext.strokeRect(canvasW / 2 - (width / 2), canvasH / 8, width, height);
 
     canvasContext.restore();
 };
@@ -200,8 +203,8 @@ export default (canvasContext, canvasW, canvasH, mousePos) => {
         );
     }
 
+    drawSettingsPanel(canvasContext, canvasW, canvasH);
     DrawSettingsTitle(canvasContext, canvasW);
-    drawSettingsPanel(canvasContext, canvasW);
 
     drawVolumeSlider(canvasContext, canvasW, canvasH, mousePos);
     if (!volumeSliderHoldEvent) {

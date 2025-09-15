@@ -8,15 +8,20 @@ export default class AnimatedSprite {
         this.currentFrame = 0;
         this.elapsedTime = 0;
         this.frameDuration = frameDuration; // milliseconds per frame
+        this.currentAnimation = 0;
+        this.animationsList = {
+            Default: 0,
+        }
     }
 
     drawFrame(ctx, x, y, scale = 1, deltaTime = 16) {
         const frameX = this.currentFrame * this.frameWidth;
+        const frameY = this.currentAnimation * this.frameHeight;
         ctx.save();
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(
             this.image,
-            frameX, 0, this.frameWidth, this.frameHeight,
+            frameX, frameY, this.frameWidth, this.frameHeight,
             x, y, this.frameWidth * scale, this.frameHeight * scale
         );
         ctx.restore();
@@ -34,6 +39,17 @@ export default class AnimatedSprite {
                 }
             }
         }
+    }
+
+    changeAnimation(name, index, frameCount, frameDuration) {
+        // if not already in the animation list add it
+        if (!this.animationsList[name]) {
+            this.animationsList[name] = index;
+        }
+        // Set the current animation to the specified index
+        this.currentAnimation = this.animationsList[name];
+        this.frameCount = frameCount;
+        this.frameDuration = frameDuration;
     }
 
     reset() {

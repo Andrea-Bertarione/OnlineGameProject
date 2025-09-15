@@ -1,53 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="10" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="1">
- <tileset firstgid="1" source="walls.tsx"/>
- <tileset firstgid="65" source="flooring.tsx"/>
- <tileset firstgid="80" source="wooden_door_b.tsx"/>
- <tileset firstgid="82" source="plains.tsx"/>
- <tileset firstgid="154" source="grass.tsx"/>
- <tileset firstgid="155" source="decor_8x8.tsx"/>
- <tileset firstgid="171" source="objects.tsx"/>
- <tileset firstgid="379" source="chest_01.tsx"/>
+ <editorsettings>
+  <export target="../exported_maps/house.json" format="json"/>
+ </editorsettings>
+ <tileset firstgid="1" source="tilesets/walls.tsx"/>
+ <tileset firstgid="65" source="tilesets/flooring.tsx"/>
+ <tileset firstgid="80" source="tilesets/wooden_door_b.tsx"/>
+ <tileset firstgid="82" source="tilesets/plains.tsx"/>
+ <tileset firstgid="154" source="tilesets/grass.tsx"/>
+ <tileset firstgid="155" source="tilesets/decor_8x8.tsx"/>
+ <tileset firstgid="171" source="tilesets/objects.tsx"/>
+ <tileset firstgid="379" source="tilesets/chest_01.tsx"/>
  <layer id="1" name="Livello tile 1" width="10" height="10">
   <data encoding="csv">
 154,154,154,154,154,154,154,154,154,154,
 154,154,154,154,43,43,43,43,43,43,
 154,154,154,43,71,71,71,71,71,72,
 154,154,154,71,71,71,71,71,71,72,
-70,71,154,71,71,71,71,71,71,72,
-70,71,154,71,71,71,71,71,71,72,
-70,71,154,71,71,71,71,71,71,72,
-70,71,71,71,71,71,71,71,71,72,
-70,71,71,71,71,71,71,71,71,72,
-75,76,76,76,76,76,76,76,171,77
+84,85,154,71,71,71,71,71,71,72,
+90,91,154,71,71,71,71,71,71,72,
+90,91,154,71,71,71,71,71,71,72,
+90,92,85,71,71,71,71,71,71,72,
+87,90,91,71,71,71,71,71,71,72,
+95,87,92,84,84,84,84,85,154,154
 </data>
  </layer>
  <layer id="2" name="Livello tile 2" width="10" height="10">
   <data encoding="csv">
 0,0,0,0,2,27,27,27,27,4,
-0,0,0,2,14,0,0,0,0,13,
-0,0,0,10,46,0,0,0,0,13,
+0,0,162,2,14,0,0,0,0,13,
+162,0,159,10,46,0,0,0,0,13,
 0,0,0,10,0,0,0,0,0,13,
-84,85,0,10,0,0,0,0,0,13,
-87,91,0,10,0,0,0,0,0,13,
-89,91,0,18,27,27,27,27,27,20,
-89,92,85,34,35,35,35,35,35,36,
-89,90,91,42,43,44,80,42,43,44,
-95,87,92,84,84,84,84,85,154,154
+0,169,159,10,0,0,0,0,0,13,
+169,0,0,10,0,0,0,0,0,13,
+0,167,160,18,27,27,27,27,27,20,
+168,0,167,34,35,35,35,35,35,36,
+0,169,0,42,43,44,80,42,43,44,
+0,0,168,0,170,0,167,168,162,160
 </data>
  </layer>
  <layer id="3" name="Livello tile 3" width="10" height="10">
   <data encoding="csv">
 114,110,120,121,0,0,0,0,0,0,
-120,121,161,0,0,0,0,0,0,0,
-0,0,160,0,0,0,0,0,0,0,
-162,0,0,0,0,0,0,0,0,0,
-169,0,159,0,0,0,0,0,0,0,
-0,167,0,0,0,0,0,0,0,0,
-0,0,159,0,0,0,0,0,0,0,
-0,170,0,0,0,0,0,0,0,0,
-0,168,0,0,0,0,0,171,0,0,
-0,0,170,0,0,1610612905,0,167,0,161
+120,121,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,171,0,0,
+0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
  <layer id="4" name="Livello tile 4" width="10" height="10">

@@ -22,7 +22,7 @@ const init = () => {
 
     canvasContext = mainCanvas.getContext("2d");
     mainCanvas.addEventListener('mousemove', mouseMove);
-    setInterval(draw, 1/60, canvasContext, canvasW, canvasH, mousePos);
+    setInterval(draw, 1000/60, canvasContext, canvasW, canvasH, mousePos);
 }
 
 init();

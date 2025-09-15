@@ -56,18 +56,30 @@ let creditsButtonClickEvent;
 const handleStartButtonClick = () => {
     setCurrentState(validStates.IN_GAME);
     removeClickEvent(startButtonClickEvent);
+    removeClickEvent(settingsButtonClickEvent);
+    removeClickEvent(creditsButtonClickEvent);
     startButtonClickEvent = null;
+    settingsButtonClickEvent = null;
+    creditsButtonClickEvent = null;
 }
 
 const handleSettingsButtonClick = () => {
     setCurrentState(validStates.SETTINGS);
+    removeClickEvent(startButtonClickEvent);
     removeClickEvent(settingsButtonClickEvent);
-    settingsButtonClickEvent = null; 
+    removeClickEvent(creditsButtonClickEvent);
+    startButtonClickEvent = null;
+    settingsButtonClickEvent = null;
+    creditsButtonClickEvent = null;
 }
 
 const handleCreditsButtonClick = () => {
     setCurrentState(validStates.CREDITS);
+    removeClickEvent(startButtonClickEvent);
+    removeClickEvent(settingsButtonClickEvent);
     removeClickEvent(creditsButtonClickEvent);
+    startButtonClickEvent = null;
+    settingsButtonClickEvent = null;
     creditsButtonClickEvent = null;
 }
 

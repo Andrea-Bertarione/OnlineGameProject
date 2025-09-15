@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="10" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="6" nextobjectid="1">
- <tileset firstgid="1" source="plains.tsx"/>
- <tileset firstgid="73" source="grass.tsx"/>
- <tileset firstgid="74" source="objects.tsx"/>
- <tileset firstgid="282" source="fences.tsx"/>
- <tileset firstgid="298" source="decor_8x8.tsx"/>
+ <tileset firstgid="1" source="tilesets/plains.tsx"/>
+ <tileset firstgid="73" source="tilesets/grass.tsx"/>
+ <tileset firstgid="74" source="tilesets/objects.tsx"/>
+ <tileset firstgid="282" source="tilesets/fences.tsx"/>
+ <tileset firstgid="298" source="tilesets/decor_8x8.tsx"/>
  <layer id="1" name="Livello tile 1" width="10" height="20">
   <data encoding="csv">
 73,73,2,3,3,3,3,4,73,73,

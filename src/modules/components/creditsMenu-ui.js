@@ -13,7 +13,7 @@ const mainOutlineWidth = 5;
 const characterSheet = await loadImage("./assets/mystic_woods_free_2.2/sprites/characters/player.png");
 
 // Animated sprite instance
-const characterSprite = new AnimatedSprite(characterSheet, 48, 48, 6, true, 1000 / 1.5);
+const characterSprite = new AnimatedSprite(characterSheet, 48, 48, 6, true, 1000 / 6);
 
 // Button instances
 const backButton = new Button({
@@ -51,18 +51,23 @@ const DrawCreditsTitle = (canvasContext, canvasW) => {
 };
 
 const DrawCharacterAnimation = (canvasContext, canvasW, canvasH) => {
+    const scaleFactor = canvasH / 200;
+    
     const spriteDimensions = characterSprite.getFrameDimensions();
-    const x = canvasW / 2 - (spriteDimensions.width * 10) / 2;
-    const y = canvasH / 2 - (spriteDimensions.height * 10) / 2 - 250;
-    characterSprite.drawFrame(canvasContext, x, y, 10);
+    const x = canvasW / 2 - (spriteDimensions.width * scaleFactor) / 2;
+    const y = canvasH / 2 - (spriteDimensions.height * scaleFactor) / 2 - canvasH / 8;
+    characterSprite.drawFrame(canvasContext, x, y, scaleFactor);
 }
 
-const drawCreditPanel = (canvasContext, canvasW) => {
+const drawCreditPanel = (canvasContext, canvasW, canvasH) => {
     canvasContext.save();
+
+    const width = canvasW - (canvasW / 10);
+    const height = canvasH / 1.5;
 
     // Draw semi-transparent panel background
     canvasContext.fillStyle = "rgba(0, 0, 0, 0.5)";
-    canvasContext.fillRect(canvasW / 2 - 400, 250, 800, 800);
+    canvasContext.fillRect(canvasW / 2 - (width / 2), canvasH / 8, width, height);
 
     // Draw panel border with shadow
     canvasContext.strokeStyle = mainOutlineColor;
@@ -70,7 +75,7 @@ const drawCreditPanel = (canvasContext, canvasW) => {
     canvasContext.shadowColor = "#000000aa";
     canvasContext.shadowOffsetX = mainOutlineWidth;
     canvasContext.shadowOffsetY = mainOutlineWidth;
-    canvasContext.strokeRect(canvasW / 2 - 400, 250, 800, 800);
+    canvasContext.strokeRect(canvasW / 2 - (width / 2), canvasH / 8, width, height);
 
     canvasContext.restore();
 };
@@ -105,8 +110,8 @@ export default (canvasContext, canvasW, canvasH, mousePos) => {
         );
     }
 
+    drawCreditPanel(canvasContext, canvasW, canvasH);
     DrawCreditsTitle(canvasContext, canvasW);
-    drawCreditPanel(canvasContext, canvasW);
     DrawCharacterAnimation(canvasContext, canvasW, canvasH);
     DrawDeveloperNames(canvasContext, canvasW, canvasH);
 };
