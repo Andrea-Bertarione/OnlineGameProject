@@ -4,7 +4,7 @@ import typewriterEffect from "../utils/typewriterEffect.js";
 import drawQuestsUI from "./quests-ui.js";
 import DialogueBox from "./dialogue-ui.js";
 import { registerClickEvent, removeClickEvent } from "../managers/click-manager.js";
-import { addQuest, Quest } from "../managers/game-manager.js";
+import { playerInstance, Quest, Weapon } from "../managers/game-manager.js";
 
 // Button styles
 const mainTextColor = "#ffffffff";
@@ -47,11 +47,13 @@ const tutorialTextSequence3 = {
     next: () => {
         if (!tutorialQuestAdded) {
             tutorialQuestAdded = true;
-            addQuest(new Quest(
+            playerInstance.addQuest(new Quest(
                 "Get Moving!",
                 "Move your ass from the chair.",
                 [{ description: "Do 10 pushups", completed: false }],
-                { xp: 50, gold: 10 }
+                { xp: 50, gold: 10, items: [
+                    new Weapon("Iron Sword", "A sharp blade", 10, 5)
+                ] }
             ));
             // Set next to null so onComplete will hide the box
             characterData.showTextBox = false;

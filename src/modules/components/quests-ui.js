@@ -1,4 +1,4 @@
-import { questsInProgress, questsCompleted } from '../managers/game-manager.js';
+import { playerInstance } from '../managers/game-manager.js';
 import { registerClickEvent, removeClickEvent } from '../managers/click-manager.js';
 
 const mainTextColor = "#ffffffff";
@@ -131,8 +131,8 @@ const drawQuest = (canvasContext, quest, x, y, width, questIndex, isCompleted = 
                 },
                 () => {
                     if (typeof quest.onComplete === "function") quest.onComplete();
-                    questsCompleted.push(quest);
-                    questsInProgress.splice(questIndex, 1);
+                    playerInstance.questsCompleted.push(quest);
+                    playerInstance.questsInProgress.splice(questIndex, 1);
                     for (const key in questClickEvents) {
                         if (key.startsWith(`quest${questIndex}_`)) {
                             removeClickEvent(questClickEvents[key]);
@@ -167,7 +167,7 @@ export default (canvasContext, canvasW, canvasH, mousePos) => {
     }
 
     // Draw in-progress quests with buttons
-    for (let i = 0; i < questsInProgress.length; i++) {
-        drawQuest(canvasContext, questsInProgress[i], 50, 150 + i * 200, 300, i, false);
+    for (let i = 0; i < playerInstance.questsInProgress.length; i++) {
+        drawQuest(canvasContext, playerInstance.questsInProgress[i], 50, 150 + i * 200, 300, i, false);
     }
 };
