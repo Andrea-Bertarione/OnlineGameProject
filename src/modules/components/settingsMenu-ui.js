@@ -1,6 +1,7 @@
 import Button from "./button-ui.js";
 import Slider from "./slider-ui.js";
 import loadImage from "../utils/loadImage.js";
+import TextInputBox from "./textinput-ui.js";
 import { registerClickEvent, removeClickEvent } from "../managers/click-manager.js";
 import { registerHoldEvent, removeHoldEvent } from "../managers/hold-manager.js";
 import { validStates, setCurrentState } from "../managers/state-manager.js";
@@ -50,6 +51,9 @@ const musicSlider = new Slider({
     onChange: (val) => updateSetting('music', val)
 });
 
+// Input instance
+const colorInput = new TextInputBox("register", 30, settings.backgroundColor);
+
 // Button & slider event IDs
 let backButtonClickEvent;
 let volumeSliderHoldEvent;
@@ -72,16 +76,18 @@ const handleBackButtonClick = () => {
     
     removeClickEvent(backButtonClickEvent);
     backButtonClickEvent = null;
+
+    colorInput.destroy();
 };
 
 // Helper functions
-const DrawSettingsTitle = (canvasContext, canvasW) => {
+const DrawSettingsTitle = (canvasContext, canvasW, canvasH) => {
     canvasContext.save();
     canvasContext.fillStyle = mainTextColor;
     canvasContext.font = "50px Register";
     canvasContext.textAlign = "center";
     canvasContext.textBaseline = "top";
-    canvasContext.fillText("Settings", canvasW / 2, 150);
+    canvasContext.fillText("Settings", canvasW / 2, canvasH/8 + 20);
     canvasContext.restore();
 };
 
@@ -104,6 +110,33 @@ const drawSettingsPanel = (canvasContext, canvasW, canvasH) => {
     canvasContext.strokeRect(canvasW / 2 - (width / 2), canvasH / 8, width, height);
 
     canvasContext.restore();
+};
+
+const drawColorInput = (canvasContext, canvasW, canvasH) => {
+    canvasContext.save();
+    canvasContext.fillStyle = mainTextColor;
+    canvasContext.font = "30px Register";
+    canvasContext.textAlign = "left";
+    canvasContext.textBaseline = "middle";
+    canvasContext.fillText("Background Color (hex):", canvasW / 2 - 350, canvasH / 2 - 210);
+    canvasContext.restore();
+
+    const label = "";
+    const x = canvasW / 2 + 160;
+    const y = canvasH / 2 - 210;
+    const width = 300;
+    const height = 40;
+
+    // Draw the label and current value
+    colorInput.draw(canvasContext, label, x, y, width, height, (newValue) => {
+        // Validate hex color
+        if (/^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})$/.test(newValue)) {
+            updateSetting('backgroundColor', newValue);
+        } else {
+            // Revert to previous valid color if invalid
+            colorInput.value = settings.backgroundColor;
+        }
+    });
 };
 
 const drawVolumeSlider = (canvasContext, canvasW, canvasH, mousePos) => {
@@ -156,12 +189,12 @@ const drawMusicSlider = (canvasContext, canvasW, canvasH, mousePos) => {
     canvasContext.font = "30px Register";
     canvasContext.textAlign = "left";
     canvasContext.textBaseline = "middle";
-    canvasContext.fillText("Music", canvasW / 2 - 350, canvasH / 2 + 105);
+    canvasContext.fillText("Music", canvasW / 2 - 350, canvasH / 2);
     canvasContext.restore();
 
     // Set slider position and value from settings
     musicSlider.x = canvasW / 2 - 105;
-    musicSlider.y = canvasH / 2 + 105;
+    musicSlider.y = canvasH / 2;
     musicSlider.value = settings.music;
 
     // Draw the slider
@@ -170,7 +203,7 @@ const drawMusicSlider = (canvasContext, canvasW, canvasH, mousePos) => {
     // Draw reset button
     const resetButton = new Button({
         x: canvasW / 2 + 350, 
-        y: canvasH / 2 + 105,
+        y: canvasH / 2,
         width: 30,
         height: 30,
         icon: turnBackArrowImage,
@@ -204,7 +237,9 @@ export default (canvasContext, canvasW, canvasH, mousePos) => {
     }
 
     drawSettingsPanel(canvasContext, canvasW, canvasH);
-    DrawSettingsTitle(canvasContext, canvasW);
+    DrawSettingsTitle(canvasContext, canvasW, canvasH);
+
+    drawColorInput(canvasContext, canvasW, canvasH);
 
     drawVolumeSlider(canvasContext, canvasW, canvasH, mousePos);
     if (!volumeSliderHoldEvent) {

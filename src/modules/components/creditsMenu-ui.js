@@ -40,13 +40,13 @@ const handleBackButtonClick = () => {
 };
 
 // Helper functions
-const DrawCreditsTitle = (canvasContext, canvasW) => {
+const DrawCreditsTitle = (canvasContext, canvasW, canvasH) => {
     canvasContext.save();
     canvasContext.fillStyle = mainTextColor;
     canvasContext.font = "50px Register";
     canvasContext.textAlign = "center";
     canvasContext.textBaseline = "top";
-    canvasContext.fillText("Credits", canvasW / 2, 150);
+    canvasContext.fillText("Credits", canvasW / 2, canvasH / 8 + 20);
     canvasContext.restore();
 };
 
@@ -54,8 +54,8 @@ const DrawCharacterAnimation = (canvasContext, canvasW, canvasH) => {
     const scaleFactor = canvasH / 200;
     
     const spriteDimensions = characterSprite.getFrameDimensions();
-    const x = canvasW / 2 - (spriteDimensions.width * scaleFactor) / 2;
-    const y = canvasH / 2 - (spriteDimensions.height * scaleFactor) / 2 - canvasH / 8;
+    const x = canvasW / 2 - (spriteDimensions.width) / 2;
+    const y = canvasH / 2 - (spriteDimensions.height) / 2 - canvasH / 5;
     characterSprite.drawFrame(canvasContext, x, y, scaleFactor);
 }
 
@@ -111,7 +111,7 @@ export default (canvasContext, canvasW, canvasH, mousePos) => {
     }
 
     drawCreditPanel(canvasContext, canvasW, canvasH);
-    DrawCreditsTitle(canvasContext, canvasW);
+    DrawCreditsTitle(canvasContext, canvasW, canvasH);
     DrawCharacterAnimation(canvasContext, canvasW, canvasH);
     DrawDeveloperNames(canvasContext, canvasW, canvasH);
 };

@@ -6,6 +6,7 @@ import drawCreditsMenu from "./components/creditsMenu-ui.js";
 
 import { validStates, getCurrentState, getCurrentStateData } from "./managers/state-manager.js";
 import { drawMap } from "./components/mainGame-ui.js";
+import { settings } from "./managers/settings-manager.js";
 
 const titleImage = await loadImage("./assets/images/titleText.png");
 const backgroundImage = await loadImage("./assets/images/background.jpg");
@@ -18,7 +19,7 @@ export default (canvasContext, canvasW, canvasH, mousePos) => {
         canvasContext.drawImage(backgroundImage, 0, 0, canvasW, canvasH);
     }
     else {
-        canvasContext.fillStyle = getCurrentStateData().backgroundColor;
+        canvasContext.fillStyle = settings.backgroundColor;
         canvasContext.fillRect(0, 0, canvasW, canvasH);
     }
 

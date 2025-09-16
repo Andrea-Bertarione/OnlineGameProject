@@ -9,6 +9,7 @@ export default class AnimatedSprite {
         this.elapsedTime = 0;
         this.frameDuration = frameDuration; // milliseconds per frame
         this.currentAnimation = 0;
+        this.flipCharacter = false;
         this.animationsList = {
             Default: 0,
         }
@@ -19,10 +20,16 @@ export default class AnimatedSprite {
         const frameY = this.currentAnimation * this.frameHeight;
         ctx.save();
         ctx.imageSmoothingEnabled = false;
+        if (this.flipCharacter) {
+            ctx.scale(-1, 1);
+            x = -x; // Invert x position when flipping
+        }
         ctx.drawImage(
             this.image,
             frameX, frameY, this.frameWidth, this.frameHeight,
-            x, y, this.frameWidth * scale, this.frameHeight * scale
+            Math.round(x - (this.frameWidth * scale) / 2), 
+            Math.round(y - (this.frameHeight * scale) / 2), 
+            this.frameWidth * scale, this.frameHeight * scale
         );
         ctx.restore();
 

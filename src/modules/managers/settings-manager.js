@@ -1,6 +1,7 @@
 export const settings = {
     volume: 0.5,
     music: 0.5,
+    backgroundColor: "#4d9446ff",
 };
 
 

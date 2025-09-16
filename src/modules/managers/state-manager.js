@@ -33,9 +33,9 @@ export const getCurrentStateData = () => {
         case validStates.CREDITS:
             return { drawUIBackground: true };
         case validStates.IN_GAME:
-            return { drawUIBackground: false, map: houseMap, backgroundColor: "#6cb16cff" };
+            return { drawUIBackground: false, map: houseMap };
         case validStates.IN_COMBAT:
-            return { drawUIBackground: false, map: corridorMap, backgroundColor: "#6cb16cff" };
+            return { drawUIBackground: false, map: corridorMap };
         default:
             return { drawUIBackground: false };
     }
